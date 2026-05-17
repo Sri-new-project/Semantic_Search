@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0">
+
+    <title>
+        Semantic Search Engine
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for(
+              'static',
+              filename='style.css'
+          ) }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link href=
+"https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <div class="container">
+
+        <div class="hero">
+
+            <div class="badge">
+
+                AI Powered Semantic Search
+
+            </div>
+
+            <h1>
+
+                Semantic Search System
+
+            </h1>
+
+            <p>
+
+                Intelligent search using
+                NLP embeddings and
+                vector similarity search.
+
+            </p>
+
+        </div>
+
+        <form method="POST"
+              class="search-box">
+
+            <input type="text"
+                   name="query"
+                   placeholder=
+                   "Search with meaning..."
+                   value="{{ query }}"
+                   required>
+
+            <button type="submit">
+
+                Search
+
+            </button>
+
+        </form>
+
+        {% if results %}
+
+        <div class="results-header">
+
+            <h2>
+
+                Search Results
+
+            </h2>
+
+            <span>
+
+                {{ results|length }}
+                results found
+
+            </span>
+
+        </div>
+
+        <div class="results-grid">
+
+            {% for result in results %}
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div class="dot"></div>
+
+                    <span>
+
+                        Semantic Match
+
+                    </span>
+
+                </div>
+
+                <p>
+
+                    {{ result }}
+
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <script src="{{ url_for(
+        'static',
+        filename='script.js'
+    ) }}"></script>
+
+</body>
+</html>
